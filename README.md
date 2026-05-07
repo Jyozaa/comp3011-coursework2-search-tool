@@ -156,19 +156,6 @@ The `build` command uses a 6-second delay between real HTTP requests. This is im
 - It does not attempt login, hidden endpoint discovery, security testing, or any unrelated website functionality.
 - If the website is unavailable during a real `build`, the program shows a clear crawler error instead of continuing with an incomplete index.
 
-## Video Demonstration Checklist
-
-A short demonstration could cover:
-
-1. Show the project structure and explain the four modules in `src/`.
-2. Run `python -m src.main`.
-3. Demonstrate `load`, `print <word>`, and `find <query terms>`.
-4. Explain how `build` crawls the public pages and saves `data/index.json`.
-5. Open `data/index.json` and point out metadata, frequency, positions, and URLs.
-6. Run `pytest` and explain that crawler tests use mocked HTML/responses.
-7. Briefly explain the 6-second delay and why tests do not wait.
-8. Summarise the GenAI declaration and personal verification of the code.
-
 ## Use of Generative AI
 
 Generative AI tools were used during the development of this coursework as an assisting tool. I used ChatGPT to help interpret the coursework requirements, plan the project structure, suggest possible implementations, and review parts of the code for clarity and correctness.

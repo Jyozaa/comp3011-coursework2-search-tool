@@ -20,11 +20,20 @@ class PageContent:
     text: str
 
 
+class CrawlerError(Exception):
+    """Raised when a page cannot be fetched by the crawler."""
+
+
 def fetch_page(url: str, session: Optional[requests.Session] = None) -> str:
     """Fetch one public HTML page and return its text."""
     http = session or requests
-    response = http.get(url, timeout=10)
-    response.raise_for_status()
+
+    try:
+        response = http.get(url, timeout=10)
+        response.raise_for_status()
+    except requests.RequestException as error:
+        raise CrawlerError(f"Could not fetch {url}: {error}") from error
+
     return response.text
 
 

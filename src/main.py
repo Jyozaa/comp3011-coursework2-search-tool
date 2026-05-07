@@ -2,7 +2,7 @@
 
 from typing import Any, Optional
 
-from src.crawler import crawl
+from src.crawler import CrawlerError, crawl
 from src.indexer import DEFAULT_INDEX_PATH, build_index, load_index, save_index
 from src.search import format_find_results, format_word_entry
 
@@ -31,7 +31,12 @@ def handle_command(command: str, index_data: Optional[dict[str, Any]]) -> tuple[
     command_name = command_name.lower()
 
     if command_name == "build":
-        pages = crawl(delay=6)
+        try:
+            pages = crawl(delay=6)
+        except CrawlerError as error:
+            print(f"Error: {error}")
+            return index_data, False
+
         index_data = build_index(pages)
         save_index(index_data, DEFAULT_INDEX_PATH)
         page_count = index_data["metadata"]["pages_indexed"]
